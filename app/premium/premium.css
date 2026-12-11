@@ -1,0 +1,55 @@
+html{scroll-behavior:smooth}
+.premium{max-width:1180px}
+.premium a{text-decoration:none}
+.premium .brand{color:inherit}
+.premium-nav{display:flex;gap:10px}
+.premium h2{text-align:center;font-size:28px;letter-spacing:-1px;margin:0 0 24px}
+.premium section{margin-bottom:64px;scroll-margin-top:20px}
+.hero{padding:56px clamp(20px,5vw,64px);border:1px solid #29283b;border-radius:26px;background:radial-gradient(circle at 88% 30%,#7655d988,transparent 38%),linear-gradient(120deg,#1d1a33,#111521 75%)}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-2px;max-width:700px;margin:10px 0 14px}
+.hero p{color:#c6c2e3;font-size:16px;max-width:460px}
+.hero div{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}
+.hero>small{color:#85899d}
+.pill{display:inline-block;padding:13px 26px;border-radius:40px;border:1px solid #6d688f;background:transparent;color:#f4f5fb;font-weight:800;text-align:center}
+.pill.solid{background:#a78bfa;border-color:#a78bfa;color:#171326}
+.pill:hover{filter:brightness(1.12)}
+.pill.wide{width:100%}
+.compare table{width:100%;max-width:760px;margin:auto;border-collapse:collapse}
+.compare tr{border-bottom:1px solid #29283b}
+.compare th{text-align:left;font-weight:500;padding:14px 8px}
+.compare thead th{font-weight:800;color:#9295a8}
+.compare td,.compare thead th+th{text-align:center;width:90px;color:#85899d}
+.compare td.yes{color:#a78bfa;font-weight:900;background:#a78bfa14}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{display:flex;flex-direction:column;border:1px solid #29283b;border-radius:18px;background:#111420;padding:22px;transition:.2s}
+.plan:hover{border-color:var(--accent);transform:translateY(-4px)}
+.badge{align-self:flex-start;margin:-22px 0 18px -22px;padding:7px 16px;border-radius:17px 0 12px 0;background:var(--accent);color:#151322;font-size:12px;font-weight:800}
+.plan .eyebrow{color:#f4f5fb}
+.plan h3{margin:2px 0 10px;font-size:30px;letter-spacing:-1px;color:var(--accent)}
+.plan strong{font-size:17px}
+.plan>small{color:#9295a8}
+.plan ul{flex:1;margin:18px 0 22px;padding:18px 0 0 18px;border-top:1px solid #29283b}
+.plan li{margin-bottom:8px;color:#c6c2e3}
+.plan button{padding:13px;border-radius:40px;background:var(--accent);color:#151322;font-weight:850}
+.checkout{width:min(420px,calc(100% - 24px));padding:28px;border:1px solid #35324e;border-radius:20px;background:#171827;color:#f4f5fb;box-shadow:0 30px 80px #000c}
+.checkout::backdrop{background:#05060bcc;backdrop-filter:blur(6px)}
+.checkout h2{text-align:left;font-size:22px;margin:14px 0}
+.checkout .close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:#28263c;color:#e8dcff}
+.demo-flag{display:inline-block;padding:4px 10px;border-radius:30px;background:#3a2c14;color:#ffd48a;font-size:10px;font-weight:800;letter-spacing:1px}
+.checkout small{display:block;color:#9295a8}
+.summary{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:12px;background:#111420}
+.summary b{font-size:22px}
+.checkout fieldset{border:0;padding:0;margin:18px 0}
+.checkout legend{font-size:12px;font-weight:700;margin-bottom:8px}
+.checkout label{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:8px;border:1px solid #2a2c40;border-radius:12px;cursor:pointer}
+.checkout label:has(:checked){border-color:#9c83f4;background:#292344}
+.checkout input{accent-color:#a78bfa}
+.result{text-align:center;padding-top:10px}
+.result h2{text-align:center}
+.spinner,.tick{width:64px;height:64px;margin:18px auto;border-radius:50%}
+.spinner{border:5px solid #34334b;border-top-color:#a78bfa;animation:spin .8s linear infinite}
+.tick{display:grid;place-items:center;background:#54d6c7;color:#0d2724;font-size:32px;font-weight:900}
+.result .pill{text-decoration:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(max-width:820px){.plans{grid-template-columns:1fr;max-width:420px;margin:auto}}
+@media(max-width:520px){.premium .brand small{display:none}.hero{padding:34px 20px}.compare td,.compare thead th+th{width:64px}}
