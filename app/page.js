@@ -61,6 +61,15 @@ export default function Home() {
     window.localStorage.setItem('musevis_favs', JSON.stringify(Array.from(favs)));
   }, [favs]);
 
+    useEffect(() => {
+    const syncPremium = () => {
+      setHasPremium(window.localStorage.getItem('musevis_premium') === 'true');
+    };
+    window.addEventListener('focus', syncPremium);
+    return () => window.removeEventListener('focus', syncPremium);
+  }, []);
+
+
   useEffect(() => {
     try {
       const existing = JSON.parse(window.localStorage.getItem('musevis_known_tracks') || '[]');

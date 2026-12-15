@@ -49,12 +49,31 @@ const compare = [
 export default function Pricing() {
   const [selected, setSelected] = useState(null);
   const [theme, setTheme] = useState('dark');
+  const [hasPremium, setHasPremium] = useState(false);
+  const [activePlan, setActivePlan] = useState(null);
+  const [refundNotice, setRefundNotice] = useState('');
+
+  function syncPremiumState() {
+    const isPrem = window.localStorage.getItem('musevis_premium') === 'true';
+    setHasPremium(isPrem);
+    if (!isPrem) {
+      setActivePlan(null);
+      return;
+    }
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem('musevis_premium_plan') || 'null');
+      setActivePlan(parsed);
+    } catch {
+      setActivePlan(null);
+    }
+  }
 
   useEffect(() => {
     const saved = window.localStorage.getItem('musevis_theme');
     if (saved === 'light' || saved === 'dark') {
       setTheme(saved);
     }
+    syncPremiumState();
   }, []);
 
   useEffect(() => {
@@ -64,6 +83,14 @@ export default function Pricing() {
 
   function toggleTheme() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }
+
+  function handleRefund() {
+    window.localStorage.setItem('musevis_premium', 'false');
+    window.localStorage.removeItem('musevis_premium_plan');
+    setHasPremium(false);
+    setActivePlan(null);
+    setRefundNotice('Demo refund processed — Premium removed and Live Visualizer locked.');
   }
 
   return (
@@ -95,6 +122,36 @@ export default function Pricing() {
         <small>Demo pricing. No real offer, charge or subscription.</small>
       </section>
 
+      {hasPremium && (
+        <section className="section">
+          <div className="sidecard">
+            <span className="eyebrow">CURRENT PLAN</span>
+            <h3>Premium {activePlan?.name || 'Active'}</h3>
+            <p>
+              {activePlan?.line ? `${activePlan.line} · ` : ''}
+              {activePlan?.reference ? `Ref ${activePlan.reference} · ` : ''}
+              Live Visualizer is unlocked.
+            </p>
+            <div style={{ marginTop: 12, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button type="button" className="chip" onClick={handleRefund}>
+                Refund &amp; cancel Premium
+              </button>
+              <Link href="/" className="chip theme-switch" style={{ textDecoration: 'none' }}>
+                Open visualizer on player
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {refundNotice && (
+        <section className="section">
+          <div className="sidecard">
+            <p>{refundNotice}</p>
+          </div>
+        </section>
+      )}
+
       <section className="compare">
         <h2>Experience the difference</h2>
         <table>
@@ -120,23 +177,37 @@ export default function Pricing() {
       <section id="plans">
         <h2>There’s a plan for everyone</h2>
         <div className="plans">
-          {plans.map((p) => (
-            <article key={p.id} className="plan" style={{ '--accent': p.accent }}>
-              <span className="badge">{p.badge}</span>
-              <span className="eyebrow">PREMIUM</span>
-              <h3>{p.name}</h3>
-              <strong>{p.line}</strong>
-              <small>{p.then}</small>
-              <ul>{p.perks.map((perk) => <li key={perk}>{perk}</li>)}</ul>
-              <button type="button" onClick={() => setSelected(p)}>Get Premium {p.name}</button>
-            </article>
-          ))}
+          {plans.map((p) => {
+            const isCurrent = hasPremium && activePlan?.id === p.id;
+            return (
+              <article key={p.id} className="plan" style={{ '--accent': p.accent }}>
+                <span className="badge">{isCurrent ? 'Current plan' : p.badge}</span>
+                <span className="eyebrow">PREMIUM</span>
+                <h3>{p.name}</h3>
+                <strong>{p.line}</strong>
+                <small>{p.then}</small>
+                <ul>{p.perks.map((perk) => <li key={perk}>{perk}</li>)}</ul>
+                <button type="button" onClick={() => setSelected(p)}>
+                  {isCurrent ? `Current plan (${p.name})` : `Get Premium ${p.name}`}
+                </button>
+              </article>
+            );
+          })}
         </div>
       </section>
 
       <div className="note">DEMO ONLY · PLANS, PRICES AND PAYMENTS ARE SIMULATED</div>
 
-      {selected && <Checkout plan={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <Checkout
+          plan={selected}
+          onClose={() => setSelected(null)}
+          onSuccess={() => {
+            setRefundNotice('');
+            syncPremiumState();
+          }}
+        />
+      )}
     </div>
   );
 }

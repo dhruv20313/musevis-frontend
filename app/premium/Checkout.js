@@ -9,7 +9,7 @@ const methods = [
   { id: 'upi', label: 'Test UPI', detail: 'demo@testupi' },
 ];
 
-export default function Checkout({ plan, onClose }) {
+export default function Checkout({ plan, onClose, onSuccess }) {
   const dialog = useRef(null);
   const [method, setMethod] = useState(methods[0]);
   const [step, setStep] = useState('review');
@@ -22,11 +22,25 @@ export default function Checkout({ plan, onClose }) {
   useEffect(() => {
     if (step !== 'processing') return;
     const timer = setTimeout(() => {
-      setReference('DEMO-' + Math.random().toString(36).slice(2, 8).toUpperCase());
+      const ref = 'DEMO-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      window.localStorage.setItem('musevis_premium', 'true');
+      window.localStorage.setItem(
+        'musevis_premium_plan',
+        JSON.stringify({
+          id: plan.id,
+          name: plan.name,
+          line: plan.line,
+          amount: plan.today,
+          method: method.label,
+          reference: ref,
+        })
+      );
+      if (onSuccess) onSuccess();
+      setReference(ref);
       setStep('done');
     }, 1800);
     return () => clearTimeout(timer);
-  }, [step]);
+  }, [step, plan, method, onSuccess]);
 
   return (
     <dialog ref={dialog} className="checkout" onClose={onClose} aria-labelledby="checkout-title">
@@ -62,7 +76,7 @@ export default function Checkout({ plan, onClose }) {
           <div className="tick">✓</div>
           <h2 id="checkout-title">Test payment successful</h2>
           <p>Premium {plan.name} · ₹{plan.today} · {method.label}<br />Reference {reference}</p>
-          <p><small>Nothing was charged and no subscription was created.</small></p>
+          <p><small>Live Visualizer unlocked. Nothing was charged.</small></p>
           <Link href="/" className="pill solid wide">Back to player</Link>
         </div>
       )}
